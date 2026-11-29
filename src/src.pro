@@ -213,4 +213,4 @@ TRANSLATIONS = translations/mp3diags_cs.ts \
 
 
 
-
+DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00
