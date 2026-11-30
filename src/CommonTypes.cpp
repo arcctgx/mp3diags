@@ -186,7 +186,7 @@ const char* ImageInfo::getImageType() const
 QString ImageInfo::getTextDescr(const QString& qstrSep /* = "\n"*/) const
 {
     QString s;
-    s.sprintf("%dx%d", getWidth(), getHeight());
+    s.asprintf("%dx%d", getWidth(), getHeight());
     s += qstrSep + TagReader::tr(getImageType());
     return s;
 }

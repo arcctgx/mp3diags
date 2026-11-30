@@ -3532,7 +3532,7 @@ struct TestThread01 : public PausableThread
             checkPause();
 
             QString s;
-            s.sprintf("step %d", i);
+            s.asprintf("step %d", i);
             StrList l;
             l.push_back(s);
             emit stepChanged(l, -1);

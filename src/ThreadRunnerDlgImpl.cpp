@@ -247,7 +247,7 @@ static QString getTimeFmt(int n) // n in seconds
     int h (n / 3600); n -= h*3600;
     int m (n / 60); n -= m*60;
     QString q;
-    q.sprintf("%d:%02d:%02d", h, m, n);
+    q.asprintf("%d:%02d:%02d", h, m, n);
     return q;
 }
 

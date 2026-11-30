@@ -175,7 +175,7 @@ TagReadPanel::TagReadPanel(QWidget* pParent, TagReader* pTagReader) : QFrame(pPa
                 double d (pTagReader->getRating());
                 if (d >= 0)
                 {
-                    pItem->setText(QString().sprintf("%1.1f", d));
+                    pItem->setText(QString().asprintf("%1.1f", d));
                 }
             }
         }
