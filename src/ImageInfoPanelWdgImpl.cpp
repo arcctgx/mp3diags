@@ -33,7 +33,7 @@ using namespace std;
 static const int IMG_SIZE (110);
 
 ImageInfoPanelWdgImpl::ImageInfoPanelWdgImpl(QWidget* pParent, const TagWrtImageInfo& tagWrtImageInfo, int nPos) :
-        QFrame(pParent, 0),
+        QFrame(pParent, {}),
         Ui::ImageInfoPanelWdg(),
         m_tagWrtImageInfo(tagWrtImageInfo),
         m_nPos(nPos)
