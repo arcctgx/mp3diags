@@ -1147,7 +1147,7 @@ WebDwnldModel::WebDwnldModel(AlbumInfoDownloaderDlgImpl& dwnld, QTableView& grid
     if (nRole == Qt::ToolTipRole)
     {
         QFontMetrics fm (m_grid.fontMetrics()); // !!! no need to use "QApplication::fontMetrics()"
-        int nWidth (fm.width(qs));
+        int nWidth (fm.horizontalAdvance(qs));
 
         if (nWidth + 10 < m_grid.horizontalHeader()->sectionSize(j)) // ttt2 "10" is hard-coded
         {

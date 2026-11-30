@@ -162,7 +162,7 @@ const deque<const Mp3Handler*> HndlrListModel::getHandlerList() const
     // so it's Qt::ToolTipRole
 
     QFontMetrics fm (m_pFileRenamerDlgImpl->m_pCurrentAlbumG->fontMetrics()); // !!! no need to use "QApplication::fontMetrics()"
-    int nWidth (fm.width(s));
+    int nWidth (fm.horizontalAdvance(s));
 //qDebug("tooltip for %s, width %d
     int nMargin (QApplication::style()->pixelMetric(QStyle::PM_FocusFrameHMargin) + 1); // this "1" should probably be another "metric" constant
     if (nWidth + 2*nMargin + 1 <= m_pFileRenamerDlgImpl->m_pCurrentAlbumG->horizontalHeader()->sectionSize(index.column())) // ttt2 not sure this "nMargin" is correct

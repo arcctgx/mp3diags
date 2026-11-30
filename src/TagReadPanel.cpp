@@ -232,8 +232,8 @@ TagReadPanel::TagReadPanel(QWidget* pParent, TagReader* pTagReader) : QFrame(pPa
     {
         QTextEdit* pOtherInfoM (new QTextEdit(this));
         pOtherInfoM->setPlainText(convStr(pTagReader->getOtherInfo()));
-        //pOtherInfoM->setTabStopWidth(fontMetrics().width("aBcDeF"));
-        pOtherInfoM->setTabStopWidth(fontMetrics().width("F"));
+        //pOtherInfoM->setTabStopWidth(fontMetrics().horizontalAdvance("aBcDeF"));
+        pOtherInfoM->setTabStopWidth(fontMetrics().horizontalAdvance("F"));
 
         //pOtherInfoM->setEnabled(false);
         QPalette grayPalette (pOtherInfoM->palette());

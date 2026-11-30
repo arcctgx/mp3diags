@@ -186,7 +186,7 @@ int SelectedModel::columnCount() const
         // works but tooltip is no longer needed here
         //QFontMetrics fm (QApplication::fontMetrics());
         QFontMetrics fm (m_pTableView->fontMetrics()); // !!! no need to use "QApplication::fontMetrics()", because m_pTableView is needed anyway to get the column widths
-        int nWidth (fm.width(qstrRes));
+        int nWidth (fm.horizontalAdvance(qstrRes));
 
         if (nWidth + 10 < m_pTableView->horizontalHeader()->sectionSize(index.column())) // ttt2 "10" is hard-coded
         {

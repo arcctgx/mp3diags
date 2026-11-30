@@ -547,7 +547,7 @@ void CommonData::setFontInfo(const std::string& strGenName, int nGenSize, int nL
         CELL_WIDTH = n + 4; //ttt2 hard-coded "4"; see how to get the correct value
     }
 
-    MIN_FILE_WIDTH = QApplication::fontMetrics().width("ABCDEFGHIJKLMNopqrstuvwxyz12345");
+    MIN_FILE_WIDTH = QApplication::fontMetrics().horizontalAdvance("ABCDEFGHIJKLMNopqrstuvwxyz12345");
 
 
     /*m_pFilesG->horizontalHeader()->setMinimumSectionSize(CELL_WIDTH);
@@ -1330,7 +1330,7 @@ QVariant getNumVertHdrSize(int nRowCount, Qt::Orientation eOrientation) // ttt2 
         }
         double d (1.01 + log10(double(nRowCount)));
         QString s (int(d), QChar('9'));
-        int nWidth (fm.width(s));
+        int nWidth (fm.horizontalAdvance(s));
         return QSize(nWidth + 14, 1); //ttt2 hard-coded "14"
     }
     return QVariant();
@@ -2156,7 +2156,7 @@ void CommonData::resizeFilesGCols()
     {
         for ...
             QFontMetrics fm (m_pCommonData->m_pFilesG->fontMetrics());
-            int nWidth (fm.width(getNoteLabel(nSection - 1)));
+            int nWidth (fm.horizontalAdvance(getNoteLabel(nSection - 1)));
             //return QSize(50, CELL_HEIGHT);
             resizeSection(i, nWidth);
     }*/
