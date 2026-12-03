@@ -42,7 +42,7 @@ TagEdtPatternsDlgImpl::TagEdtPatternsDlgImpl(QWidget* pParent, SessionSettings& 
     grayPalette.setColor(QPalette::Base, grayPalette.color(QPalette::Disabled, QPalette::Window));
 
     m_infoM->setPalette(grayPalette);
-    m_infoM->setTabStopWidth(fontMetrics().horizontalAdvance("%ww"));
+    m_infoM->setTabStopDistance(fontMetrics().horizontalAdvance("%ww"));
 
 #ifndef WIN32
     QString qsSep (getPathSep());

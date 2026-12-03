@@ -44,7 +44,7 @@ RenamerPatternsDlgImpl::RenamerPatternsDlgImpl(QWidget* pParent, SessionSettings
     grayPalette.setColor(QPalette::Base, grayPalette.color(QPalette::Disabled, QPalette::Window));
 
     m_infoM->setPalette(grayPalette);
-    m_infoM->setTabStopWidth(fontMetrics().horizontalAdvance("%ww"));
+    m_infoM->setTabStopDistance(fontMetrics().horizontalAdvance("%ww"));
 
 #ifndef WIN32
     m_infoM->setText(tr("%n\ttrack number\n%a\tartist\n%t\ttitle\n%b\talbum\n%y\tyear\n%g\tgenre\n%r\trating (a lowercase letter)\n%c\tcomposer"
