@@ -119,7 +119,8 @@ SessionsDlgImpl::SessionsDlgImpl(QWidget* pParent) : QDialog(pParent, getMainWnd
     m_pDirectoriesT->header()->hide();
     m_pDirectoriesT->setModel(m_pCheckedDirModel);
     m_pCheckedDirModel->setFilter(QDir::AllDirs | QDir::NoDotAndDotDot | QDir::Hidden | QDir::Drives);
-    m_pCheckedDirModel->setSorting(QDir::IgnoreCase);
+    m_pCheckedDirModel->setRootPath(QDir::rootPath());
+    //m_pCheckedDirModel->setSorting(QDir::IgnoreCase);
     m_pDirectoriesT->header()->setStretchLastSection(false); m_pDirectoriesT->header()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
 
     QPalette grayPalette (m_pDirectoriesT->palette());

@@ -41,7 +41,8 @@ ScanDlgImpl::ScanDlgImpl(QWidget* pParent, CommonData* pCommonData) : QDialog(pP
     m_pDirModel = new CheckedDirModel(this, CheckedDirModel::USER_CHECKABLE);
 
     m_pDirModel->setFilter(QDir::AllDirs | QDir::NoDotAndDotDot | QDir::Hidden | QDir::Drives);
-    m_pDirModel->setSorting(QDir::IgnoreCase);
+    m_pDirModel->setRootPath(QDir::rootPath());
+    //m_pDirModel->setSorting(QDir::IgnoreCase);
     m_pDirsT->setModel(m_pDirModel);
     m_pDirsT->expand(m_pDirModel->index("/"));
     m_pDirsT->header()->hide();
