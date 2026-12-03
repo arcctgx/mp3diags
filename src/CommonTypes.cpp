@@ -390,7 +390,7 @@ QString getCaseConv(const QString& s, TextCaseOptions eCase)
 
     case TC_TITLE:
         {
-            QStringList l (s.split(" ", QString::SkipEmptyParts));
+            QStringList l (s.split(" ", Qt::SkipEmptyParts));
             int n (l.size());
             if (n > 0)
             {
@@ -409,7 +409,7 @@ QString getCaseConv(const QString& s, TextCaseOptions eCase)
 
     case TC_SENTENCE:
         {
-            QStringList l (s.split(" ", QString::SkipEmptyParts));
+            QStringList l (s.split(" ", Qt::SkipEmptyParts));
             int n (l.size());
             if (n > 0)
             {

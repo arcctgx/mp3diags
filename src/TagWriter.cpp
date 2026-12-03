@@ -1952,7 +1952,7 @@ void TagWriter::paste()
         }
         else
         {
-            QStringList lst (qs.split("\n", QString::SkipEmptyParts));
+            QStringList lst (qs.split("\n", Qt::SkipEmptyParts));
             if (lst.size() != cSize(m_vpMp3HandlerTagData))
             {
                 if (0 != showMessage(m_pParentWnd, QMessageBox::Warning, 1, 1, tr("Warning"), tr("The number of lines in the clipboard is different from the number of files. Paste anyway?"), tr("Paste"), tr("Cancel"))) { return; }
