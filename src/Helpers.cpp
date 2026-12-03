@@ -1272,7 +1272,8 @@ public:
             {
                 TRACER1A("ShellIntegrator::enable()", 1);
                 QProcess kbuildsycoca4;
-                kbuildsycoca4.start("kbuildsycoca4");
+                QStringList arguments;
+                kbuildsycoca4.start("kbuildsycoca4", arguments);
                 TRACER1A("ShellIntegrator::enable()", 2);
 
                 if (!kbuildsycoca4.waitForStarted()) //ttt1 switch to non-blocking calls if these don't work well enough
