@@ -40,6 +40,7 @@
 #include  <QTime>
 #include  <QDesktopServices>
 #include  <QProcess>
+#include  <QScreen>
 
 #ifndef WIN32
     //#include <sys/utsname.h>
@@ -1203,7 +1204,7 @@ void MainFormDlgImpl::initializeUi()
 
     if (m_nScanWidth <= 400)
     {
-        QRect r (QApplication::desktop()->availableGeometry());
+        QRect r (QGuiApplication::primaryScreen()->availableGeometry());
         m_nScanWidth = min(1600, r.width());
         if (m_nScanWidth > 1200)
         {
@@ -1218,7 +1219,7 @@ void MainFormDlgImpl::initializeUi()
 
     if (nWidth > 400 && nHeight > 400)
     {
-        QRect r (QApplication::desktop()->availableGeometry());
+        QRect r (QGuiApplication::primaryScreen()->availableGeometry());
         const int nApprox (16);
 
 #ifndef WIN32
