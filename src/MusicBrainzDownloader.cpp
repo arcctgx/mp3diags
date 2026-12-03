@@ -619,7 +619,7 @@ void MusicBrainzDownloader::delay()
 long long MusicBrainzDownloader::getTime() // time in milliseconds
 {
     QDateTime t (QDateTime::currentDateTime());
-    long long nRes (t.toTime_t()); //ttt3 32bit
+    long long nRes (t.toSecsSinceEpoch());
     nRes *= 1000;
     nRes += t.time().msec();
     return nRes;
@@ -632,7 +632,7 @@ qDebug("t2 %lld", tv.tv_sec*1000LL + tv.tv_usec/1000);
     return tv.tv_sec*1000LL + tv.tv_usec/1000;
 #else
     QDateTime t (QDateTime::currentDateTime());
-    return t.toTime_t(); //ttt3 32bit
+    return t.toSecsSinceEpoch();
 #endif
 #endif
 }
