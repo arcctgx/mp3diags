@@ -1,0 +1,54 @@
+name: Build
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - actions*
+      - qt*
+
+jobs:
+  build-linux:
+    strategy:
+      matrix:
+        runner: ['ubuntu-24.04']  # TODO add ubuntu-26.04
+      fail-fast: false
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            qt5-qmake qtbase5-dev qtbase5-dev-tools qttools5-dev qttools5-dev-tools \
+            libboost-serialization-dev libboost-program-options-dev zlib1g-dev
+
+      - name: Print build environment info
+        run: |
+          gcc --version
+          qmake --version
+
+      - name: Build MP3Diags
+        # A hack to enable ANSI colors in job log (e.g. for colored GCC messages).
+        # https://github.com/orgs/community/discussions/26944#discussioncomment-10256620
+        shell: 'script -q -e -c "export TERM=xterm-256color; bash --noprofile --norc -eo pipefail {0}"'
+        run: |
+          ./AdjustMt.sh
+          qmake
+          make -j "$(nproc --all)"
+
+      - name: Build translations
+        run: lrelease src/translations/mp3diags_*.ts
+
+      - name: Run MP3Diags
+        run: |
+          bin/MP3Diags-unstable --help || true
+          ldd bin/MP3Diags-unstable
