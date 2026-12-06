@@ -34,6 +34,7 @@ jobs:
       - name: Print build environment info
         run: |
           gcc --version
+          cmake --version
           qmake --version
 
       - name: Build MP3Diags
@@ -41,14 +42,12 @@ jobs:
         # https://github.com/orgs/community/discussions/26944#discussioncomment-10256620
         shell: 'script -q -e -c "export TERM=xterm-256color; bash --noprofile --norc -eo pipefail {0}"'
         run: |
-          ./AdjustMt.sh
-          qmake
+          mkdir build
+          cd build
+          cmake .. -DCMAKE_BUILD_TYPE=Release
           make -j "$(nproc --all)"
-
-      - name: Build translations
-        run: lrelease src/translations/mp3diags_*.ts
 
       - name: Run MP3Diags
         run: |
-          bin/MP3Diags-unstable --help || true
-          ldd bin/MP3Diags-unstable
+          build/MP3Diags-unstable --help || true
+          ldd build/MP3Diags-unstable
