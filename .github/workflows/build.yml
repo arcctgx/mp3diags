@@ -14,6 +14,7 @@ jobs:
     strategy:
       matrix:
         runner: ['ubuntu-24.04', 'ubuntu-26.04']
+        build-type: ['cmake', 'legacy']
       fail-fast: false
 
     runs-on: ${{ matrix.runner }}
@@ -33,8 +34,8 @@ jobs:
 
       - name: Print build environment info
         run: |
-          gcc --version
-          cmake --version
+          gcc --version; echo
+          cmake --version; echo
           qmake --version
 
       - name: Build MP3Diags
@@ -42,12 +43,24 @@ jobs:
         # https://github.com/orgs/community/discussions/26944#discussioncomment-10256620
         shell: 'script -q -e -c "export TERM=xterm-256color; bash --noprofile --norc -eo pipefail {0}"'
         run: |
-          mkdir build
-          cd build
-          cmake .. -DCMAKE_BUILD_TYPE=Release
+          if [[ "${{ matrix.build-type }}" == "cmake" ]]; then
+            mkdir build && cd build
+            cmake .. -DCMAKE_BUILD_TYPE=Release
+          elif [[ "${{ matrix.build-type }}" == "legacy" ]]; then
+            ./AdjustMt.sh
+            qmake
+          else
+            echo "Unknown build type: ${{ matrix.build-type }}"
+            exit 1
+          fi
           make -j "$(nproc --all)"
+
+      - name: Build translations
+        if: matrix.build-type == 'legacy'
+        run: lrelease src/translations/mp3diags_*.ts
 
       - name: Run MP3Diags
         run: |
-          build/MP3Diags-unstable --help || true
-          ldd build/MP3Diags-unstable
+          test -d build && cd build || cd bin
+          ./MP3Diags-unstable --help || true
+          ldd MP3Diags-unstable
