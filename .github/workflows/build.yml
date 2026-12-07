@@ -28,13 +28,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            qt5-qmake qtbase5-dev qtbase5-dev-tools qttools5-dev qttools5-dev-tools \
+            qmake6 qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-5compat-dev \
             libboost-serialization-dev libboost-program-options-dev zlib1g-dev
+          sudo ln -sv /usr/lib/qt6/bin/lrelease /usr/bin/lrelease6
 
       - name: Print build environment info
         run: |
           gcc --version
-          qmake --version
+          qmake6 --version
+          lrelease6 -version
 
       - name: Build MP3Diags
         # A hack to enable ANSI colors in job log (e.g. for colored GCC messages).
@@ -42,11 +44,11 @@ jobs:
         shell: 'script -q -e -c "export TERM=xterm-256color; bash --noprofile --norc -eo pipefail {0}"'
         run: |
           ./AdjustMt.sh
-          qmake
+          qmake6
           make -j "$(nproc --all)"
 
       - name: Build translations
-        run: lrelease src/translations/mp3diags_*.ts
+        run: lrelease6 src/translations/mp3diags_*.ts
 
       - name: Run MP3Diags
         run: |

@@ -70,8 +70,8 @@ DESTDIR = ../bin
 
 QT += xml \
 network \
-widgets
-
+widgets \
+core5compat
 
 RESOURCES += Mp3Diags.qrc
 
@@ -213,4 +213,4 @@ TRANSLATIONS = translations/mp3diags_cs.ts \
 
 
 
-DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x050F00
+DEFINES += QT_DISABLE_DEPRECATED_UP_TO=0x050F00
