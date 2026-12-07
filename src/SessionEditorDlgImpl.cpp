@@ -27,6 +27,7 @@
 #include  <QSettings>
 #include  <QDesktopServices>
 #include  <QtGlobal>
+#include  <QStandardPaths>
 
 #include  "SessionEditorDlgImpl.h"
 

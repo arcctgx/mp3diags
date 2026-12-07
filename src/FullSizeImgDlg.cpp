@@ -27,7 +27,6 @@
 #include  <QClipboard>
 #include  <QApplication>
 #include  <QMimeData>
-#include  <QDesktopWidget>
 #include  <QScreen>
 
 #include  "FullSizeImgDlg.h"

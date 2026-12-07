@@ -34,7 +34,6 @@
 #include  <QStackedLayout>
 #include  <QHeaderView>
 #include  <QTimer>
-#include  <QDesktopWidget>
 #include  <QToolTip>
 #include  <QSettings>
 #include  <QTime>

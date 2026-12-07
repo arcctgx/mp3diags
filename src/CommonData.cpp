@@ -32,7 +32,6 @@
 #include  <QApplication>
 #include  <QToolButton>
 #include  <QTableView>
-#include  <QDesktopWidget>
 #include  <QSettings>
 #include  <QTextCodec>
 #include  <QHeaderView>
