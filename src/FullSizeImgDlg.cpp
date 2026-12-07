@@ -42,7 +42,7 @@ FullSizeImgDlg::FullSizeImgDlg(QWidget* pParent, const ImageInfo& imageInfo) : Q
     //dlg.setLayout(pGridLayout);
     QLabel* p (new QLabel(this));
     const QImage& image = imageInfo.getImage();
-    int screen = QApplication::desktop()->screenNumber(pParent); //ttt1: Test on multiscreen
+    int screen = QGuiApplication::screens().indexOf(pParent->screen()); //ttt1: Test on multiscreen
     const QRect& qScreenRect = QGuiApplication::screens()[screen]->availableGeometry();
     //const QRect& qRect2 = QGuiApplication::screens()[0]->geometry();
     const int maxWidth (qScreenRect.width() * 9 / 10);
