@@ -616,7 +616,7 @@ int getHeaderDrawOffset() { return s_nCut; }
 //f1();
     pPainter->save();
 
-    QStyleOptionViewItemV2 myOption (option);
+    QStyleOptionViewItem myOption (option);
 
     /*//myOption.palette.setColor(QPalette::Base, pal.color(QPalette::Disabled, QPalette::Window)); // !!! the palette doesn't matter; fillRect() should be called
     QColor col;
