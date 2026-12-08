@@ -34,8 +34,10 @@ jobs:
 
       - name: Print build environment info
         run: |
-          gcc --version; echo
-          cmake --version; echo
+          gcc --version
+          echo
+          cmake --version
+          echo
           qmake --version
 
       - name: Build MP3Diags
@@ -45,7 +47,7 @@ jobs:
         run: |
           if [[ "${{ matrix.build-type }}" == "cmake" ]]; then
             mkdir build && cd build
-            cmake .. -DCMAKE_BUILD_TYPE=Release
+            cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON
           elif [[ "${{ matrix.build-type }}" == "legacy" ]]; then
             ./AdjustMt.sh
             qmake
